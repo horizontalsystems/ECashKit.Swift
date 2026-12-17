@@ -12,13 +12,11 @@ class ECashRestoreKeyConverter: IRestoreKeyConverter {
     }
 
     public func keysForApiRestore(publicKey: PublicKey) -> [String] {
-        var keys = [publicKey.hashP2pkh.hs.hex]
+        guard let address = try? addressConverter.convert(publicKey: publicKey, type: purpose.scriptType) else {
+            return []
+        }
 
-        do {
-            try keys.append(addressConverter.convert(publicKey: publicKey, type: purpose.scriptType).stringValue)
-        } catch {}
-
-        return keys
+        return [address.stringValue]
     }
 
     public func bloomFilterElements(publicKey: PublicKey) -> [Data] {

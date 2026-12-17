@@ -122,7 +122,7 @@ public class Kit: AbstractKit {
 
         super.init(bitcoinCore: bitcoinCore, network: network)
 
-        bitcoinCore.add(restoreKeyConverter: ECashRestoreKeyConverter(addressConverter: builder.addressConverter, purpose: purpose))
+        bitcoinCore.add(restoreKeyConverter: ECashRestoreKeyConverter(addressConverter: CashBech32AddressConverter(prefix: network.bech32PrefixPattern), purpose: purpose))
     }
 
     public convenience init(seed: Data, walletId: String, syncMode: BitcoinCore.SyncMode = .api, networkType: NetworkType = .mainNet, confirmationsThreshold: Int = 6, logger: Logger?) throws {
